@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 
 ## [Unreleased]
 
+## [0.8.1] – 2026-12-11
+
 ### Hinzugefügt
 - **Infobereich unter Linux.** Das Server-Fenster legt sich beim Schließen jetzt auch unter
   Linux in den Infobereich (KDE Plasma, Xfce, GNOME mit AppIndicator-Erweiterung, …) statt
@@ -294,7 +296,8 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 - Control-, Bulk-, Interrupt- und isochrone Transfers, UNLINK.
 - Geräte- und Client-Filter, Autostart-Dateien, Linux-Client-Skript mit Auto-Attach.
 
-[Unreleased]: https://github.com/Goeste/usbshare/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/Goeste/usbshare/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/Goeste/usbshare/releases/tag/v0.8.1
 [0.8.0]: https://github.com/Goeste/usbshare/releases/tag/v0.8.0
 [0.7.2]: https://github.com/Goeste/usbshare/releases/tag/v0.7.2
 [0.7.1]: https://github.com/Goeste/usbshare/releases/tag/v0.7.1
