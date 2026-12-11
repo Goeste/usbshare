@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 
 ## [Unreleased]
 
+## [0.8.2] – 2026-12-11
+
 ### Geändert
 - Linux: Das Symbol im Infobereich ist jetzt monochrom (USB-Symbol im Breeze-Stil) und wird
   vom Desktop-Theme passend zu den anderen Symbolen eingefärbt; Punkt = Gerät verbunden,
@@ -301,7 +303,8 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 - Control-, Bulk-, Interrupt- und isochrone Transfers, UNLINK.
 - Geräte- und Client-Filter, Autostart-Dateien, Linux-Client-Skript mit Auto-Attach.
 
-[Unreleased]: https://github.com/Goeste/usbshare/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/Goeste/usbshare/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/Goeste/usbshare/releases/tag/v0.8.2
 [0.8.1]: https://github.com/Goeste/usbshare/releases/tag/v0.8.1
 [0.8.0]: https://github.com/Goeste/usbshare/releases/tag/v0.8.0
 [0.7.2]: https://github.com/Goeste/usbshare/releases/tag/v0.7.2
