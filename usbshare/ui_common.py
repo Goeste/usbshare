@@ -546,6 +546,25 @@ def set_run_key(name: str, command: Optional[str]) -> bool:
         return False
 
 
+# -- menus --------------------------------------------------------------------------------
+def visible_menu_marks(menu: tk.Menu) -> None:
+    """Show check marks / radio dots of a Tk menu in the normal text colour.
+
+    On Linux sv_ttk sets the mark colour to the selection text colour (white), which is
+    invisible on the light menu background – enabled options looked switched off. sv_ttk
+    re-applies its colours on theme changes, so the fix is applied every time the menu opens."""
+    if IS_WIN:
+        return                                       # native Windows menus draw their own marks
+
+    def fix():
+        try:
+            menu.configure(selectcolor=menu.cget("foreground"))
+        except tk.TclError:
+            pass
+    fix()
+    menu.configure(postcommand=fix)
+
+
 # -- language ------------------------------------------------------------------------------
 def add_language_menu(menu: tk.Menu, restart: Callable[[], None]) -> None:
     """'Sprache / Language' submenu: Automatic + every available translation. A change is
@@ -554,6 +573,7 @@ def add_language_menu(menu: tk.Menu, restart: Callable[[], None]) -> None:
     from . import i18n
     from .i18n import _
     sub = tk.Menu(menu, tearoff=False)
+    visible_menu_marks(sub)
     var = tk.StringVar(value=i18n.saved_choice())
 
     def choose():

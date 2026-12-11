@@ -23,8 +23,8 @@ from .client import admin_request
 from .gui import Dialog
 from .gui_model import device_label
 from .ui_common import (IS_WIN, SingleInstance, Tray, UiQueue, add_language_menu, apply_theme,
-                        header, restart_program, run_key_enabled, set_run_key, show_window,
-                        autostart_supported)
+                        autostart_supported, header, restart_program, run_key_enabled, set_run_key,
+                        show_window, visible_menu_marks)
 
 RUN_NAME = "usbshare Server"
 INSTANCE_PORT = 47322
@@ -149,6 +149,7 @@ class ServerWindow:
         mb = ttk.Menubutton(right, text="⋯", width=3)
         mb.pack(side="left")
         m = tk.Menu(mb, tearoff=False)
+        visible_menu_marks(m)
         self.autostart = tk.BooleanVar(value=run_key_enabled(RUN_NAME))
         self.to_tray = tk.BooleanVar(value=self.prefs.get("close_to_tray", True))
         m.add_command(label=_("Zugelassene Clients …"), command=self.edit_allowed)

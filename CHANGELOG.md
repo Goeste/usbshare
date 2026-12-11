@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 
 ## [Unreleased]
 
+### Behoben
+- Linux: Die Häkchen im ⋯-Menü (Autostart, Infobereich, Sprache) waren weiß auf hellem Grund
+  und damit unsichtbar – eingeschaltete Optionen sahen ausgeschaltet aus. Sie erscheinen
+  jetzt in der Textfarbe.
+
 ## [0.8.2] – 2026-12-11
 
 ### Geändert

@@ -16,7 +16,7 @@ from .i18n import _
 from .client import discover_servers, parse_server
 from .gui_model import CREATE_NO_WINDOW, Controller, Server, Settings, device_label
 from .ui_common import (IS_WIN, SingleInstance, Tray, UiQueue, add_language_menu, apply_theme,
-                        dark_title_bar, header, restart_program, show_window)
+                        dark_title_bar, header, restart_program, show_window, visible_menu_marks)
 
 ALL = "__all__"
 TASK_NAME = "usbshare-client"
@@ -253,6 +253,7 @@ class App:
         mb = ttk.Menubutton(right, text="⋯", width=3)
         mb.pack(side="left")
         m = tk.Menu(mb, tearoff=False)
+        visible_menu_marks(m)
         self.autostart = tk.BooleanVar(value=autostart_enabled())
         self.to_tray = tk.BooleanVar(value=self.c.settings.minimize_on_close)
         m.add_command(label=_("Jetzt aktualisieren"), command=self.c.refresh_now)
