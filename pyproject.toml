@@ -34,4 +34,4 @@ usbshare = "usbshare.cli:main"
 packages = ["usbshare"]
 
 [tool.setuptools.package-data]
-usbshare = ["assets/*", "locales/*.po"]
+usbshare = ["assets/*", "assets/icons/hicolor/scalable/apps/*.svg", "locales/*.po"]

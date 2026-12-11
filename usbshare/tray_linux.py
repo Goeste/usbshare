@@ -2,6 +2,8 @@
 # Copyright (C) 2026 Goeste – usbshare (siehe LICENSE und NOTICE)
 """Tray icon for Linux desktops (KDE Plasma, GNOME with AppIndicator extension, Xfce, …).
 
+Shows a monochrome symbolic SVG (assets/icons, recoloured by the desktop theme like the
+other tray icons); the coloured ARGB pixmaps are the fallback for hosts without theme paths.
 Speaks the freedesktop StatusNotifierItem protocol and com.canonical.dbusmenu over the
 session D-Bus with jeepney (pure Python). Desktop notifications go through
 org.freedesktop.Notifications. Without a session bus or a tray host, `available` stays
@@ -35,6 +37,7 @@ _INTROSPECT = {
 <property name="Title" type="s" access="read"/><property name="Status" type="s" access="read"/>
 <property name="WindowId" type="i" access="read"/><property name="IconName" type="s" access="read"/>
 <property name="IconPixmap" type="a(iiay)" access="read"/>
+<property name="IconThemePath" type="s" access="read"/>
 <property name="ToolTip" type="(sa(iiay)ss)" access="read"/>
 <property name="ItemIsMenu" type="b" access="read"/><property name="Menu" type="o" access="read"/>
 </interface></node>""",
@@ -205,15 +208,23 @@ class SniTray:
             self._pixmaps[self._badge] = load_pixmaps(self.asset, self.kind, self._badge)
         return self._pixmaps[self._badge]
 
+    def _symbolic(self) -> str:
+        """Monochrome icon name (recoloured by the desktop like its own tray icons), or ''."""
+        name = f"usbshare-{self.kind}{'-' + self._badge if self._badge else ''}-symbolic"
+        theme = self.asset("icons")
+        return name if os.path.exists(os.path.join(theme, "hicolor", "scalable", "apps", name + ".svg")) else ""
+
     def _sni_props(self) -> dict:
         pix = self._icon()
+        name = self._symbolic()
         return {
             "Category": ("s", "ApplicationStatus"),
             "Id": ("s", f"usbshare-{self.kind}"),
             "Title": ("s", self.title),
             "Status": ("s", "Active"),
             "WindowId": ("i", 0),
-            "IconName": ("s", "" if pix else "drive-removable-media"),
+            "IconName": ("s", name or ("" if pix else "drive-removable-media")),
+            "IconThemePath": ("s", self.asset("icons") if name else ""),
             "IconPixmap": ("a(iiay)", pix),
             "OverlayIconName": ("s", ""),
             "OverlayIconPixmap": ("a(iiay)", []),

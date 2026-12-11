@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 
 ## [Unreleased]
 
+### Geändert
+- Linux: Das Symbol im Infobereich ist jetzt monochrom (USB-Symbol im Breeze-Stil) und wird
+  vom Desktop-Theme passend zu den anderen Symbolen eingefärbt; Punkt = Gerät verbunden,
+  Ausrufezeichen = Dienst läuft nicht.
+
 ## [0.8.1] – 2026-12-11
 
 ### Hinzugefügt
