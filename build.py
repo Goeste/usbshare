@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Goeste – usbshare (siehe LICENSE und NOTICE)
 """Build a single-file executable for the current OS with PyInstaller.
 
-    pip install pyinstaller libusb1 sv-ttk pillow
+    pip install pyinstaller libusb1 sv-ttk pillow   (Linux: + jeepney for the tray icon)
     python build.py            ->  dist/usbshare(.exe)            (Server + CLI; Linux: + Server-Fenster)
     python build.py gui        ->  dist/usbshare-client.exe       (Windows-Client mit Fenster)
     python build.py server-gui ->  dist/usbshare-server-gui.exe   (Windows-Server-Fenster)
@@ -41,7 +41,9 @@ NO_TK = ["--exclude-module", "tkinter", "--exclude-module", "_tkinter", "--exclu
 LOCALES = ["--add-data", f"usbshare/locales{os.pathsep}usbshare/locales"]     # translations (*.po)
 COMMON = ["--onefile", "--clean", "--noupx"] + EXCLUDE + LOCALES
 UI = ["--collect-data", "sv_ttk", "--add-data", f"usbshare/assets{os.pathsep}usbshare/assets",
-      "--hidden-import", "usbshare.update_ui", "--hidden-import", "usbshare.updater"]
+      "--hidden-import", "usbshare.update_ui", "--hidden-import", "usbshare.updater"] + \
+    ([] if IS_WIN or sys.platform == "darwin" else
+     ["--hidden-import", "usbshare.tray_linux", "--collect-submodules", "jeepney"])   # Linux tray
 GUI_ONLY = ["--exclude-module", "usb1", "--exclude-module", "usbshare.libusb_backend",
             "--exclude-module", "usbshare.iso_buffer"]
 

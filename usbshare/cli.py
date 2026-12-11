@@ -180,7 +180,7 @@ def cmd_gui(a) -> int:
             return 2
         subprocess.Popen([gui, "--port", str(a.port)], close_fds=True)
         return 0
-    return main(["--port", str(a.port)])
+    return main(["--port", str(a.port)] + (["--minimized"] if getattr(a, "minimized", False) else []))
 
 
 def _is_admin() -> bool:
@@ -394,6 +394,8 @@ def main(argv=None) -> int:
 
     g = sub.add_parser("gui", help=_("Server-Fenster öffnen (Geräte freigeben und zuweisen)"))
     g.add_argument("--port", type=int, default=P.DEFAULT_PORT)
+    g.add_argument("--minimized", action="store_true",
+                   help=_("nur im Infobereich starten (für den Autostart)"))
     g.set_defaults(fn=cmd_gui)
 
     up = sub.add_parser("update", help=_("auf die neueste Version aktualisieren"))

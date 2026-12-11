@@ -67,6 +67,13 @@ def save_ico(kind: str, path: str) -> None:
 
 
 
+def save_argb(img: Image.Image, path: str) -> None:
+    """Raw pixels as the StatusNotifierItem wants them: ARGB32 in network byte order."""
+    r, g, b, a = img.convert("RGBA").split()
+    with open(path, "wb") as f:
+        f.write(Image.merge("RGBA", (a, r, g, b)).tobytes())
+
+
 def write_assets(folder: str) -> None:
     """Pre-render all icons as files, so the programs need no image library at runtime."""
     import os
@@ -75,6 +82,9 @@ def write_assets(folder: str) -> None:
         for size in (16, 32, 40, 48, 256):
             make_icon(kind, size).save(os.path.join(folder, f"{kind}-{size}.png"), optimize=True)
         for badge in ("", "ok", "warn"):
+            for size in (22, 32, 48, 64):             # Linux tray (StatusNotifierItem): raw ARGB32
+                save_argb(make_icon(kind, size, badge),
+                          os.path.join(folder, f"{kind}{'-' + badge if badge else ''}-{size}.argb"))
             name = f"{kind}{'-' + badge if badge else ''}.ico"
             make_icon(kind, 256, badge).save(os.path.join(folder, name),
                                              sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (256, 256)])

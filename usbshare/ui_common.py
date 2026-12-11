@@ -262,7 +262,17 @@ class SingleInstance:
 
 
 # -- tray icon --------------------------------------------------------------------------
-class Tray:
+def Tray(kind: str, title: str, ui: UiQueue,
+         items: List[Tuple[str, Optional[Callable[[], None]], bool]]):
+    """Tray icon: Windows notification area, or StatusNotifierItem on Linux desktops.
+    Check .available – without a tray host the window simply closes as before."""
+    if IS_WIN:
+        return WinTray(kind, title, ui, items)
+    from .tray_linux import SniTray
+    return SniTray(kind, title, ui, items, asset)
+
+
+class WinTray:
     """Icon in the Windows notification area (next to the clock).
 
     Talks to the Windows shell directly (Shell_NotifyIconW) from its own thread with a hidden
@@ -482,9 +492,20 @@ def show_window(root: tk.Tk) -> None:
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
+def _xdg_autostart_file(name: str) -> str:
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    return os.path.join(base, "autostart", name.lower().replace(" ", "-") + ".desktop")
+
+
+def autostart_supported() -> bool:
+    """Autostart needs an installed program (not run from source)."""
+    return bool(getattr(sys, "frozen", False))
+
+
 def run_key_enabled(name: str) -> bool:
+    """Is the program started at login? (Windows: Run key, Linux: XDG autostart entry)"""
     if not IS_WIN:
-        return False
+        return os.path.exists(_xdg_autostart_file(name))
     try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
@@ -495,8 +516,21 @@ def run_key_enabled(name: str) -> bool:
 
 
 def set_run_key(name: str, command: Optional[str]) -> bool:
+    """Start `command` at login (None = remove). Linux: ~/.config/autostart/<name>.desktop"""
     if not IS_WIN:
-        return False
+        path = _xdg_autostart_file(name)
+        try:
+            if command:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(f"[Desktop Entry]\nType=Application\nName={name}\nExec={command}\n"
+                            "Icon=drive-removable-media\nTerminal=false\nNoDisplay=true\n"
+                            "X-GNOME-Autostart-enabled=true\n")
+            elif os.path.exists(path):
+                os.remove(path)
+            return True
+        except OSError:
+            return False
     try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:

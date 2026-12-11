@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-gui = ["sv-ttk>=2.6"]
-build = ["pyinstaller>=6", "sv-ttk>=2.6", "pillow>=10"]
+gui = ["sv-ttk>=2.6", "jeepney>=0.8; sys_platform == 'linux'"]
+build = ["pyinstaller>=6", "sv-ttk>=2.6", "pillow>=10", "jeepney>=0.8; sys_platform == 'linux'"]
 
 [project.urls]
 Homepage = "https://github.com/Goeste/usbshare"

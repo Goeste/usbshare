@@ -23,7 +23,8 @@ from .client import admin_request
 from .gui import Dialog
 from .gui_model import device_label
 from .ui_common import (IS_WIN, SingleInstance, Tray, UiQueue, add_language_menu, apply_theme,
-                        header, restart_program, run_key_enabled, set_run_key, show_window)
+                        header, restart_program, run_key_enabled, set_run_key, show_window,
+                        autostart_supported)
 
 RUN_NAME = "usbshare Server"
 INSTANCE_PORT = 47322
@@ -156,7 +157,7 @@ class ServerWindow:
         m.add_separator()
         m.add_checkbutton(label=_("Beim Anmelden im Infobereich starten"), variable=self.autostart,
                           command=self._toggle_autostart,
-                          state="normal" if IS_WIN and getattr(sys, "frozen", False) else "disabled")
+                          state="normal" if autostart_supported() else "disabled")
         m.add_checkbutton(label=_("Beim Schließen im Infobereich bleiben"), variable=self.to_tray,
                           command=self._toggle_tray)
         add_language_menu(m, self.restart)
@@ -503,7 +504,11 @@ class ServerWindow:
         self.quit()
 
     def _toggle_autostart(self):
-        cmd = f'"{sys.executable}" --minimized' if self.autostart.get() else None
+        if IS_WIN:
+            cmd = f'"{sys.executable}" --minimized'
+        else:
+            cmd = f'"{os.path.realpath(sys.executable)}" gui --minimized --port {self.port}'
+        cmd = cmd if self.autostart.get() else None
         if not set_run_key(RUN_NAME, cmd):
             messagebox.showerror(_("Autostart"), _("Autostart konnte nicht geändert werden."))
             self.autostart.set(run_key_enabled(RUN_NAME))

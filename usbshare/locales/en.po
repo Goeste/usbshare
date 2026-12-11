@@ -251,32 +251,36 @@ msgstr "show the available devices of a server"
 msgid "Server-Fenster öffnen (Geräte freigeben und zuweisen)"
 msgstr "open the server window (share and assign devices)"
 
-#: usbshare/cli.py:399
-msgid "auf die neueste Version aktualisieren"
-msgstr "update to the latest version"
+#: usbshare/cli.py:398
+msgid "nur im Infobereich starten (für den Autostart)"
+msgstr "start in the system tray only (for autostart)"
 
 #: usbshare/cli.py:40
 #. Platzhalter / placeholders: {value}
 msgid "--assign erwartet GERÄT=CLIENT[,CLIENT], nicht {value}"
 msgstr "--assign expects DEVICE=CLIENT[,CLIENT], not {value}"
 
-#: usbshare/cli.py:400
+#: usbshare/cli.py:401
+msgid "auf die neueste Version aktualisieren"
+msgstr "update to the latest version"
+
+#: usbshare/cli.py:402
 msgid "nur prüfen, ob es ein Update gibt"
 msgstr "only check whether an update is available"
 
-#: usbshare/cli.py:401
+#: usbshare/cli.py:403
 msgid "ohne Rückfrage installieren"
 msgstr "install without asking"
 
-#: usbshare/cli.py:402
+#: usbshare/cli.py:404
 msgid "auch installieren, wenn schon aktuell"
 msgstr "install even if already up to date"
 
-#: usbshare/cli.py:406
+#: usbshare/cli.py:408
 msgid "belegtes Gerät vom Client lösen (auf dem Server-Rechner)"
 msgstr "release a device in use from its client (on the server machine)"
 
-#: usbshare/cli.py:408
+#: usbshare/cli.py:410
 msgid "Standard: dieser Rechner"
 msgstr "default: this machine"
 
@@ -391,11 +395,11 @@ msgstr "The installer could not be started: {error}"
 msgid "Das Setup von usbip-win2 endete mit Code {code}. Protokoll: {log}"
 msgstr "The usbip-win2 setup ended with code {code}. Log: {log}"
 
-#: usbshare/gui.py:101 usbshare/server_gui.py:75
+#: usbshare/gui.py:101 usbshare/server_gui.py:76
 msgid "Abbrechen"
 msgstr "Cancel"
 
-#: usbshare/gui.py:102 usbshare/server_gui.py:76
+#: usbshare/gui.py:102 usbshare/server_gui.py:77
 msgid "Speichern"
 msgstr "Save"
 
@@ -428,7 +432,7 @@ msgstr "Servers on the network"
 msgid "Suche …"
 msgstr "Searching …"
 
-#: usbshare/gui.py:136 usbshare/gui.py:306 usbshare/gui.py:90 usbshare/server_gui.py:229
+#: usbshare/gui.py:136 usbshare/gui.py:306 usbshare/gui.py:90 usbshare/server_gui.py:230
 msgid "Name"
 msgstr "Name"
 
@@ -503,7 +507,7 @@ msgstr "Start with Windows (in the notification area)"
 msgid "Beim Schließen im Infobereich weiterlaufen"
 msgstr "Keep running in the notification area when closed"
 
-#: usbshare/gui.py:268 usbshare/server_gui.py:155
+#: usbshare/gui.py:268 usbshare/server_gui.py:156
 msgid "Nach Updates suchen …"
 msgstr "Check for updates …"
 
@@ -511,11 +515,11 @@ msgstr "Check for updates …"
 msgid "usbip-win2 installieren / aktualisieren …"
 msgstr "Install / update usbip-win2 …"
 
-#: usbshare/gui.py:27 usbshare/server_gui.py:317
+#: usbshare/gui.py:27 usbshare/server_gui.py:318
 msgid "Frei"
 msgstr "Available"
 
-#: usbshare/gui.py:270 usbshare/server_gui.py:164
+#: usbshare/gui.py:270 usbshare/server_gui.py:165
 #. Platzhalter / placeholders: {v}
 msgid "Über usbshare {v}"
 msgstr "About usbshare {v}"
@@ -524,7 +528,7 @@ msgstr "About usbshare {v}"
 msgid "USB-Geräte über das Netzwerk nutzen."
 msgstr "Use USB devices over the network."
 
-#: usbshare/gui.py:273 usbshare/server_gui.py:169
+#: usbshare/gui.py:273 usbshare/server_gui.py:170
 msgid "Lizenz: GNU GPL v3 oder neuer – freie Software, ohne Gewährleistung."
 msgstr "License: GNU GPL v3 or later – free software, without warranty."
 
@@ -569,7 +573,7 @@ msgstr "Remove"
 msgid "Bearbeiten"
 msgstr "Edit"
 
-#: usbshare/gui.py:307 usbshare/gui.py:333 usbshare/server_gui.py:191
+#: usbshare/gui.py:307 usbshare/gui.py:333 usbshare/server_gui.py:192
 msgid "Status"
 msgstr "Status"
 
@@ -587,7 +591,7 @@ msgstr ""
 msgid "Geräte"
 msgstr "Devices"
 
-#: usbshare/gui.py:333 usbshare/libusb_backend.py:483 usbshare/server_gui.py:190
+#: usbshare/gui.py:333 usbshare/libusb_backend.py:483 usbshare/server_gui.py:191
 msgid "Gerät"
 msgstr "Device"
 
@@ -599,7 +603,7 @@ msgstr "Server"
 msgid "Auto"
 msgstr "Auto"
 
-#: usbshare/gui.py:335 usbshare/server_gui.py:192
+#: usbshare/gui.py:335 usbshare/server_gui.py:193
 msgid "Bus-ID"
 msgstr "Bus ID"
 
@@ -623,11 +627,11 @@ msgstr "Keep running in the notification area"
 msgid "Mit Windows starten"
 msgstr "Start with Windows"
 
-#: usbshare/gui.py:412 usbshare/server_gui.py:337
+#: usbshare/gui.py:412 usbshare/server_gui.py:338
 msgid "1 Gerät verbunden"
 msgstr "1 device connected"
 
-#: usbshare/gui.py:412 usbshare/server_gui.py:337
+#: usbshare/gui.py:412 usbshare/server_gui.py:338
 #. Platzhalter / placeholders: {n}
 msgid "{n} Geräte verbunden"
 msgstr "{n} devices connected"
@@ -752,11 +756,11 @@ msgstr ""
 "“Connect automatically” is turned on for this device.\n"
 "It will be turned off so the device is not connected again right away. Continue?"
 
-#: usbshare/gui.py:663 usbshare/server_gui.py:508
+#: usbshare/gui.py:663 usbshare/server_gui.py:513
 msgid "Autostart"
 msgstr "Autostart"
 
-#: usbshare/gui.py:663 usbshare/server_gui.py:508
+#: usbshare/gui.py:663 usbshare/server_gui.py:513
 msgid "Autostart konnte nicht geändert werden."
 msgstr "Autostart could not be changed."
 
@@ -1022,202 +1026,202 @@ msgstr "only allowed on the server machine"
 msgid "%s: Client bricht Übertragungen ab (bisher %d×)"
 msgstr "%s: client cancels transfers (so far %d×)"
 
-#: usbshare/server_gui.py:146 usbshare/update_ui.py:134
+#: usbshare/server_gui.py:147 usbshare/update_ui.py:134
 msgid "Nach Updates suchen"
 msgstr "Check for updates"
 
-#: usbshare/server_gui.py:153 usbshare/server_gui.py:224
+#: usbshare/server_gui.py:154 usbshare/server_gui.py:225
 msgid "Zugelassene Clients …"
 msgstr "Allowed clients …"
 
-#: usbshare/server_gui.py:154
+#: usbshare/server_gui.py:155
 msgid "Konfigurationsdatei öffnen"
 msgstr "Open configuration file"
 
-#: usbshare/server_gui.py:157
+#: usbshare/server_gui.py:158
 msgid "Beim Anmelden im Infobereich starten"
 msgstr "Start in the notification area at login"
 
-#: usbshare/server_gui.py:160
+#: usbshare/server_gui.py:161
 msgid "Beim Schließen im Infobereich bleiben"
 msgstr "Stay in the notification area when closed"
 
-#: usbshare/server_gui.py:166
+#: usbshare/server_gui.py:167
 msgid ""
 "Dieses Fenster steuert den usbshare-Dienst. Der Dienst läuft auch weiter, wenn das Fenster geschlossen ist."
 msgstr ""
 "This window controls the usbshare service. The service keeps running when the window is closed."
 
-#: usbshare/server_gui.py:170
+#: usbshare/server_gui.py:171
 msgid "Fenster beenden"
 msgstr "Close window"
 
-#: usbshare/server_gui.py:183
+#: usbshare/server_gui.py:184
 msgid "USB-Geräte an diesem Rechner"
 msgstr "USB devices on this computer"
 
-#: usbshare/server_gui.py:184
+#: usbshare/server_gui.py:185
 msgid "Gerät auswählen, dann freigeben und Clients festlegen (Doppelklick)"
 msgstr "Select a device, then share it and choose clients (double-click)"
 
-#: usbshare/server_gui.py:190
+#: usbshare/server_gui.py:191
 msgid "Freigabe"
 msgstr "Share"
 
-#: usbshare/server_gui.py:191
+#: usbshare/server_gui.py:192
 msgid "Zugriff für"
 msgstr "Access for"
 
-#: usbshare/server_gui.py:209
+#: usbshare/server_gui.py:210
 msgid "Freigegeben"
 msgstr "Shared"
 
-#: usbshare/server_gui.py:212
+#: usbshare/server_gui.py:213
 msgid "Clients festlegen …"
 msgstr "Choose clients …"
 
-#: usbshare/server_gui.py:214 usbshare/server_gui.py:419
+#: usbshare/server_gui.py:215 usbshare/server_gui.py:420
 msgid "Vom Client trennen"
 msgstr "Disconnect from client"
 
-#: usbshare/server_gui.py:221
+#: usbshare/server_gui.py:222
 msgid "Clients"
 msgstr "Clients"
 
-#: usbshare/server_gui.py:229
+#: usbshare/server_gui.py:230
 msgid "IP-Adresse"
 msgstr "IP address"
 
-#: usbshare/server_gui.py:230
+#: usbshare/server_gui.py:231
 msgid "Zugelassen"
 msgstr "Allowed"
 
-#: usbshare/server_gui.py:230
+#: usbshare/server_gui.py:231
 msgid "Nutzt"
 msgstr "Uses"
 
-#: usbshare/server_gui.py:231
+#: usbshare/server_gui.py:232
 msgid "Zuletzt gesehen"
 msgstr "Last seen"
 
-#: usbshare/server_gui.py:238
+#: usbshare/server_gui.py:239
 msgid "usbshare Server öffnen"
 msgstr "Open usbshare Server"
 
-#: usbshare/server_gui.py:240
+#: usbshare/server_gui.py:241
 msgid "Fenster beenden (Dienst läuft weiter)"
 msgstr "Close window (service keeps running)"
 
-#: usbshare/server_gui.py:271
+#: usbshare/server_gui.py:272
 msgid "Fehler"
 msgstr "Error"
 
-#: usbshare/server_gui.py:287
+#: usbshare/server_gui.py:288
 #. Platzhalter / placeholders: {port}
 msgid ""
 "Keine Verbindung zum usbshare-Dienst (Port {port}). Ist der Server installiert und gestartet?"
 msgstr ""
 "No connection to the usbshare service (port {port}). Is the server installed and running?"
 
-#: usbshare/server_gui.py:289
+#: usbshare/server_gui.py:290
 msgid "Verbinde …"
 msgstr "Connecting …"
 
-#: usbshare/server_gui.py:291 usbshare/server_gui.py:286
+#: usbshare/server_gui.py:292 usbshare/server_gui.py:287
 msgid "Dienst läuft nicht"
 msgstr "Service not running"
 
-#: usbshare/server_gui.py:293
+#: usbshare/server_gui.py:294
 msgid "Server läuft"
 msgstr "Server running"
 
-#: usbshare/server_gui.py:294
+#: usbshare/server_gui.py:295
 #. Platzhalter / placeholders: {port}
 msgid "Port {port}"
 msgstr "Port {port}"
 
-#: usbshare/server_gui.py:296
+#: usbshare/server_gui.py:297
 msgid "ohne Konfigurationsdatei (Änderungen nur bis zum Neustart)"
 msgstr "without configuration file (changes only until restart)"
 
-#: usbshare/server_gui.py:298
+#: usbshare/server_gui.py:299
 msgid "Konfiguration nicht beschreibbar!"
 msgstr "Configuration not writable!"
 
-#: usbshare/server_gui.py:300
+#: usbshare/server_gui.py:301
 msgid "Serversuche aus"
 msgstr "server search off"
 
-#: usbshare/server_gui.py:307
+#: usbshare/server_gui.py:308
 msgid "Alle Clients"
 msgstr "All clients"
 
-#: usbshare/server_gui.py:310
+#: usbshare/server_gui.py:311
 msgid "Nicht freigegeben"
 msgstr "Not shared"
 
-#: usbshare/server_gui.py:312
+#: usbshare/server_gui.py:313
 #. Platzhalter / placeholders: {client}
 msgid "Verbunden mit {client}"
 msgstr "Connected to {client}"
 
-#: usbshare/server_gui.py:315
+#: usbshare/server_gui.py:316
 msgid "Kein Treiber (UsbDk/WinUSB)"
 msgstr "No driver (UsbDk/WinUSB)"
 
-#: usbshare/server_gui.py:327
+#: usbshare/server_gui.py:328
 msgid "gerade eben"
 msgstr "just now"
 
-#: usbshare/server_gui.py:327
+#: usbshare/server_gui.py:328
 #. Platzhalter / placeholders: {n}
 msgid "vor {n} min"
 msgstr "{n} min ago"
 
-#: usbshare/server_gui.py:328
+#: usbshare/server_gui.py:329
 msgid "%d.%m. %H:%M"
 msgstr "%m/%d %H:%M"
 
-#: usbshare/server_gui.py:329
+#: usbshare/server_gui.py:330
 msgid "ja"
 msgstr "yes"
 
-#: usbshare/server_gui.py:329
+#: usbshare/server_gui.py:330
 msgid "nein"
 msgstr "no"
 
-#: usbshare/server_gui.py:333
+#: usbshare/server_gui.py:334
 msgid "alle Clients im Netzwerk zugelassen"
 msgstr "all clients on the network allowed"
 
-#: usbshare/server_gui.py:334
+#: usbshare/server_gui.py:335
 #. Platzhalter / placeholders: {clients}
 msgid "zugelassen: {clients}"
 msgstr "allowed: {clients}"
 
-#: usbshare/server_gui.py:359
+#: usbshare/server_gui.py:360
 msgid "Gerät verbunden"
 msgstr "Device connected"
 
-#: usbshare/server_gui.py:359
+#: usbshare/server_gui.py:360
 #. Platzhalter / placeholders: {client}, {device}
 msgid "{client} nutzt jetzt {device}"
 msgstr "{client} is now using {device}"
 
-#: usbshare/server_gui.py:362
+#: usbshare/server_gui.py:363
 msgid "Gerät getrennt"
 msgstr "Device disconnected"
 
-#: usbshare/server_gui.py:362
+#: usbshare/server_gui.py:363
 #. Platzhalter / placeholders: {device}
 msgid "{device} ist wieder frei"
 msgstr "{device} is available again"
 
-#: usbshare/server_gui.py:395
+#: usbshare/server_gui.py:396
 msgid "Gerät wird benutzt"
 msgstr "Device in use"
 
-#: usbshare/server_gui.py:395
+#: usbshare/server_gui.py:396
 #. Platzhalter / placeholders: {client}, {device}
 msgid ""
 "{device} wird gerade von {client} benutzt.\n"
@@ -1226,20 +1230,20 @@ msgstr ""
 "{device} is currently used by {client}.\n"
 "Stop sharing it and disconnect it there?"
 
-#: usbshare/server_gui.py:409
+#: usbshare/server_gui.py:410
 msgid "Clients festlegen"
 msgstr "Choose clients"
 
-#: usbshare/server_gui.py:410
+#: usbshare/server_gui.py:411
 #. Platzhalter / placeholders: {device}, {vidpid}
 msgid "Welche Clients dürfen „{device}“ ({vidpid}) benutzen?"
 msgstr "Which clients may use “{device}” ({vidpid})?"
 
-#: usbshare/server_gui.py:412
+#: usbshare/server_gui.py:413
 msgid "Alle zugelassenen Clients"
 msgstr "All allowed clients"
 
-#: usbshare/server_gui.py:419
+#: usbshare/server_gui.py:420
 #. Platzhalter / placeholders: {client}, {device}
 msgid ""
 "{device} von {client} trennen?\n"
@@ -1248,74 +1252,74 @@ msgstr ""
 "Disconnect {device} from {client}?\n"
 "For the client this looks as if the device was unplugged."
 
-#: usbshare/server_gui.py:430
+#: usbshare/server_gui.py:431
 msgid "Zugelassene Clients"
 msgstr "Allowed clients"
 
-#: usbshare/server_gui.py:431
+#: usbshare/server_gui.py:432
 msgid ""
 "Welche Rechner/VMs dürfen sich überhaupt mit diesem Server verbinden? Nicht zugelassene Clients finden den Server auch bei der Suche nicht."
 msgstr ""
 "Which computers/VMs may connect to this server at all? Clients that are not allowed do not find the server when searching either."
 
-#: usbshare/server_gui.py:433
+#: usbshare/server_gui.py:434
 msgid "Alle Clients im Netzwerk"
 msgstr "All clients on the network"
 
-#: usbshare/server_gui.py:441 usbshare/server_gui.py:449
+#: usbshare/server_gui.py:442 usbshare/server_gui.py:450
 msgid "Konfiguration"
 msgstr "Configuration"
 
-#: usbshare/server_gui.py:441
+#: usbshare/server_gui.py:442
 msgid "Der Server läuft ohne Konfigurationsdatei."
 msgstr "The server runs without a configuration file."
 
-#: usbshare/server_gui.py:458
+#: usbshare/server_gui.py:459
 msgid "Update installiert."
 msgstr "Update installed."
 
-#: usbshare/server_gui.py:500
+#: usbshare/server_gui.py:501
 msgid ""
 "Das Fenster ist im Infobereich. Der Server-Dienst läuft unabhängig davon immer weiter."
 msgstr ""
 "The window is in the notification area. The server service always keeps running independently."
 
-#: usbshare/server_gui.py:52
+#: usbshare/server_gui.py:53
 msgid "Nur diese Clients:"
 msgstr "Only these clients:"
 
-#: usbshare/server_gui.py:61
+#: usbshare/server_gui.py:62
 msgid "(zurzeit abgelehnt)"
 msgstr "(currently refused)"
 
-#: usbshare/server_gui.py:67
+#: usbshare/server_gui.py:68
 msgid "Noch hat sich kein Client gemeldet."
 msgstr "No client has connected yet."
 
-#: usbshare/server_gui.py:68
+#: usbshare/server_gui.py:69
 msgid ""
 "Weitere IPs oder Netze, mit Komma getrennt (z. B. 192.168.1.60, 10.0.0.0/24)"
 msgstr ""
 "More IPs or networks, separated by commas (e.g. 192.168.1.60, 10.0.0.0/24)"
 
-#: usbshare/server_gui.py:93
+#: usbshare/server_gui.py:94
 msgid "Kein Client gewählt"
 msgstr "No client selected"
 
-#: usbshare/server_gui.py:94
+#: usbshare/server_gui.py:95
 msgid "Bitte mindestens einen Client auswählen oder eintragen."
 msgstr "Please select or enter at least one client."
 
-#: usbshare/ui_common.py:534
+#: usbshare/ui_common.py:568
 msgid ""
 "Die Sprache wird nach einem Neustart des Programms umgestellt. Jetzt neu starten?"
 msgstr "The language changes after restarting the program. Restart now?"
 
-#: usbshare/ui_common.py:538
+#: usbshare/ui_common.py:572
 msgid "Automatisch (Systemsprache)"
 msgstr "Automatic (system language)"
 
-#: usbshare/ui_common.py:544 usbshare/ui_common.py:534 usbshare/ui_common.py:530
+#: usbshare/ui_common.py:578 usbshare/ui_common.py:568 usbshare/ui_common.py:564
 msgid "Sprache"
 msgstr "Language"
 

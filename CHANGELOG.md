@@ -6,6 +6,16 @@ Alle nennenswerten Änderungen an usbshare. Format nach
 
 ## [Unreleased]
 
+### Hinzugefügt
+- **Infobereich unter Linux.** Das Server-Fenster legt sich beim Schließen jetzt auch unter
+  Linux in den Infobereich (KDE Plasma, Xfce, GNOME mit AppIndicator-Erweiterung, …) statt
+  sich zu beenden: Klick öffnet das Fenster, Rechtsklick zeigt das Menü, der Punkt am Symbol
+  zeigt verbundene Geräte, Verbinden/Trennen kommt als Desktop-Benachrichtigung. Umgesetzt
+  über StatusNotifierItem/D-Bus mit `jeepney` (reines Python). Ohne Infobereich schließt das
+  Fenster wie bisher.
+- **Autostart unter Linux:** „⋯ → Beim Anmelden im Infobereich starten“ legt
+  `~/.config/autostart/usbshare-server.desktop` an (`usbshare gui --minimized`).
+
 ### Geändert
 - Der experimentelle macOS-Build wurde aus dem Release-Ablauf entfernt (macOS weiterhin
   aus dem Quellcode startbar).
